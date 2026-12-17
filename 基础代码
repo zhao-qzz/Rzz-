@@ -1,1 +1,51 @@
+#一键清空
+cat("\014")
 
+
+#国内镜像（提高速度）
+#步骤：tools —— global options —— packages —— 清华
+chooseBioCmirrors()     #得到地区编号，选择中国编号（Selection: ）
+
+#准备包
+install.packages("")
+library()
+
+===========读取数据==========
+#查看数据所在位置
+getwd()               #查看当前工作目录（读写文件默认都在这个文件夹下）
+setwd("文件夹路径")   #数据不在默认路径，则需要修改路径，注意斜杠方向用\
+
+#右上角import dataset可直接读取数据（最后的按钮为"Import"）
+#Name：数据集名称，自行决定；Heading：一般选择"Yes"，表示第一行作为每一列的列名；Row names：选择"Use first column",表示第一列作为每一行的行名
+     
+#读取txt
+c <- read.table("实际文件名.txt", sep = "\t", header = TRUE, row.names = 1, check.names = FALSE)
+#c表示读取的数据集名称，可以直接更改；sep="\t"表示按Tab分隔；row.names=1 表示第一列作为每一行的行名；header=TRUE 表示第一行作为每一列的列名；check.names=FALSE 防止列名里的特殊符号被自动改成点号
+
+head(c)    #在console中，直接查看读入的数据是否正确（通用）
+a <- c     #间接更改数据集名称，将"c"重命名为"a"（通用）
+
+#读取csv
+c <- read.csv("实际文件名.csv", row.names = 1)
+#c表示读取的数据集名称，可以直接更改；row.names=1表示将第一列作为行名
+
+
+==========综上所述==========
+
+
+==========输出数据==========
+#输出txt
+write.table(环境中数据名称, "自己取文件名.txt", sep = "\t", row.names = TRUE, col.names = TRUE)
+#sep="\t"表示用制表符分隔，row.names=T保留行名，col.names=T保留列名
+
+#输出csv
+write.csv(环境中数据名称, file = "自己取文件名.csv")
+==========综上所述==========
+
+#数据框行列反转（从3行6列变为6行3列）
+数据集 <- t(数据集)                #t表示transpose，转置
+数据集 <- as.data.frame(数据集)    #以数据框的形式显示
+
+#判断数据类型（数值型、字符型character、数据框data.frame）
+class(数据集)            #直接判断数据集类型
+class(数据集$某一列)     #提取数据集中的某一具体数据列
