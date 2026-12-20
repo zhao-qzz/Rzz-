@@ -1,1 +1,33 @@
+# 准备数据
+右上角直接导入
+
+
+# 准备包
+library("survival")
+library("survminer")
+
+
+# 关键步骤：将 Group 列转换为因子（例如：男/女，治疗组/对照组，低/中/高）
+my.data$Group <- factor(my.data$Group, 
+                     levels = c("Group1", "Group2", "Group3", "Group4"))
+
+# 拟合生存曲线（注意生存时间的单位：天/月/年；生存结局为0/1二分类变量）
+fit <- survfit(Surv(生存时间, 生存结局) ~ Group, data = my.data)
+
+# 绘制 Kaplan-Meier 曲线（根据需求选择TRUE/FALSE）
+ggsurvplot(fit, data = my.data,
+           pval = TRUE,                     # 显示 log-rank p 值
+           conf.int = TRUE,                 # 显示置信区间 
+           risk.table = FALSE,              # 显示风险表
+           legend.title = "my.title",       # 图例标题
+           legend.labs = c("Group1", "Group2", 
+                           "Group3", "Group4"),     # 自定义分组标签
+           palette = c("#E7B800", "#00AFBB", "#FC4E07", "#4B0082"),       # 自定义颜色
+           xlab = "my.xlab",                 # X轴标签
+           ylab = "my.ylab",               # Y轴标签
+           ggtheme = theme_classic()        # 使用经典主题，去除背景网格
+)
+
+
+
 
